@@ -1,5 +1,5 @@
 
-from task_manager.task_utils import (
+from task_utils import (
     add_task,
     mark_task_as_complete,
     view_pending_tasks,
@@ -26,7 +26,7 @@ def main():
             add_task(title, description, due_date)
 
         elif choice == "2":
-            if not tasks:
+            if len(tasks) == 0:
                 print("No tasks currently.")
             else:
                 for index, task in enumerate(tasks, start=1):

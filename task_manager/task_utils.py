@@ -1,5 +1,5 @@
 
-from task_manager.validation import (
+from validation import (
     validate_task_title,
     validate_task_description,
     validate_due_date,
@@ -9,16 +9,12 @@ tasks = []
 
 
 def add_task(title, description, due_date):
-    if not validate_task_title(title):
-        print("Invalid task title.")
-        return
-
-    if not validate_task_description(description):
-        print("Invalid task description.")
-        return
-
-    if not validate_due_date(due_date):
-        print("Invalid due date. Use YYYY-MM-DD.")
+    try:
+        validate_task_title(title)
+        validate_task_description(description)
+        validate_due_date(due_date)
+    except ValueError as error:
+        print(f"Invalid input: {error}")
         return
 
     tasks.append({
@@ -31,7 +27,7 @@ def add_task(title, description, due_date):
 
 
 def mark_task_as_complete(index, tasks=tasks):
-    if not tasks:
+    if len(tasks) == 0:
         print("No tasks currently.")
         return
 
@@ -46,7 +42,7 @@ def mark_task_as_complete(index, tasks=tasks):
 def view_pending_tasks(tasks=tasks):
     pending = [task for task in tasks if not task["completed"]]
 
-    if not pending:
+    if len(pending) == 0:
         print("No pending tasks.")
         return
 
@@ -57,8 +53,9 @@ def view_pending_tasks(tasks=tasks):
 
 
 def calculate_progress(tasks=tasks):
-    if not tasks:
+    if len(tasks) == 0:
         return 0
 
     completed = sum(1 for task in tasks if task["completed"])
-    return completed / len(tasks) * 100
+    progress = completed / len(tasks) * 100
+    return progress
